@@ -24,7 +24,8 @@ To install frappe right from scratch, check [official documentation](https://fra
 
 #### Supported versions
 
-Refer https://github.com/frappe/erpnext/wiki/Supported-Versions
+* [[Deprecations]]
+* [Supported Versions](https://github.com/frappe/erpnext/wiki/Supported-Versions)
 
 
 #### Migration Guide
