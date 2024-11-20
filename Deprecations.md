@@ -67,18 +67,21 @@ To configure how to show warnings, you can use the `PYTHONWARNINGS` env variable
   ```bash
   export PYTHONWARNINGS="ignore::frappe.deprecation_dumpster.FrappeDeprecationWarning"
   ```
+
 - Emergency downgrade FrappeDeprecationErrors from default `error` to `always`:
   ```bash
   export PYTHONWARNINGS="always::frappe.deprecation_dumpster.FrappeDeprecationError"
   ```
+
 - Upgrade PendingFrappeDeprecationWarnings from default `ignore` to `always`:
   ```bash
   export PYTHONWARNINGS="always:frappe.deprecation_dumpster.PendingFrappeDeprecationWarning"
   ```
 
-```bash
-export PYTHONWARNINGS="always::frappe.deprecation_dumpster.V18FrappeDeprecationWarning"
-```
+- Specifically show deprecations which will graduate in v18:
+  ```bash
+  export PYTHONWARNINGS="always::frappe.deprecation_dumpster.V18FrappeDeprecationWarning"
+  ```
 
 
 ## References
