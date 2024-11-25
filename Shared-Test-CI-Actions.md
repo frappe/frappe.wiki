@@ -126,11 +126,13 @@ jobs:
 
 By customizing these options, you can tailor the shared workflows to suit the specific needs of your Frappe project while maintaining consistency across different repositories.
 
-### Complete Example
+## Complete Example
 
 More details can be found inside `frappe/frappe/.github/workflows`.
 
 The following example results in a nicely organized test hierarchy, grouped into UI and Server tests (including migration and type checks).
+
+<details><summary><b>Example YAML Code</b></summary>
 
 ```yaml
 name: Server
@@ -236,6 +238,8 @@ jobs:
           client-payload: '{"frappe_sha": "${{ github.sha }}"}'  # see above, frappe_sha is set as FRAPPE_BRANCH for downstream checkout
 
 ```
+
+</details>
 
 ## TIP: Use these for checks, e.g. 
 ```
