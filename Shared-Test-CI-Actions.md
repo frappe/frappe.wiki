@@ -28,7 +28,7 @@ on:
 jobs:
   typecheck:
     name: Types
-    uses: frappe/frappe/.github/workflows/type-check-base.yml@develop
+    uses: frappe/frappe/.github/workflows/_base-type-check.yml@develop
 ```
 
 This workflow will automatically run type checking on pull requests and can be manually triggered.
@@ -50,7 +50,7 @@ on:
 jobs:
   test:
     name: Tests
-    uses: frappe/frappe/.github/workflows/tests-base.yml@develop
+    uses: frappe/frappe/.github/workflows/_base-server-tests.yml@develop
     with:
       enable-postgres: true
       parallel-runs: 2
@@ -75,7 +75,7 @@ on:
 jobs:
   test:
     name: UI Tests
-    uses: frappe/frappe/.github/workflows/ui-tests-base.yml@develop
+    uses: frappe/frappe/.github/workflows/_base-ui-tests.yml@develop
     with:
       parallel-runs: 3
 ```
@@ -115,7 +115,7 @@ To use these options, include them in the `with` section of your workflow file. 
 jobs:
   test:
     name: Tests
-    uses: frappe/frappe/.github/workflows/tests-base.yml@develop
+    uses: frappe/frappe/.github/workflows/_base-server-tests.yml@develop
     with:
       python-version: '3.12'
       node-version: 20
@@ -155,7 +155,7 @@ permissions:
 jobs:
   typecheck:
     name: Types
-    uses: frappe/frappe/.github/workflows/type-check-base.yml@develop
+    uses: frappe/frappe/.github/workflows/_base-type-check.yml@develop
 
   checkrun: # decides if success can be faked
     name: Plan Tests
@@ -178,7 +178,7 @@ jobs:
 
   test:
     name: Tests
-    uses: frappe/frappe/.github/workflows/tests-base.yml@develop
+    uses: frappe/frappe/.github/workflows/_base-server-tests.yml@develop
     with:
       enable-postgres: true  # This will test against both MariaDB and PostgreSQL
       parallel-runs: 2
@@ -190,7 +190,7 @@ jobs:
   migrate:
     name: Migration
     needs: checkrun  # runs only after checkrun, but runs in parallel with migrate
-    uses: frappe/frappe/.github/workflows/patch-base.yml@develop
+    uses: frappe/frappe/.github/workflows/_base-migration.yml@develop
     with:
       python-version: '3.10'
       node-version: 20
