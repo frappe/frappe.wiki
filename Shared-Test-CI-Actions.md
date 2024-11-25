@@ -126,122 +126,12 @@ jobs:
 
 By customizing these options, you can tailor the shared workflows to suit the specific needs of your Frappe project while maintaining consistency across different repositories.
 
-## Complete Example
+## Complete Examples
 
-More details can be found inside `frappe/frappe/.github/workflows`.
+- https://github.com/frappe/frappe/blob/develop/.github/workflows/server-tests.yml
+- https://github.com/frappe/frappe/blob/develop/.github/workflows/ui-tests.yml
 
-The following example results in a nicely organized test hierarchy, grouped into UI and Server tests (including migration and type checks).
-
-<details><summary><b>Example YAML Code</b></summary>
-
-```yaml
-name: Server
-
-on:
-  repository_dispatch:
-    types: [frappe-framework-change]  # this event should be captured by all frappe/* repos
-  pull_request:
-  workflow_dispatch:
-  schedule:
-    # Run everday at midnight UTC / 5:30 IST
-    - cron: "0 0 * * *"
-
-concurrency:
-  group: server-${{ github.event_name }}-${{ github.event.number }}
-  cancel-in-progress: true
-
-permissions:
-  # Do not change this as GITHUB_TOKEN is being used by roulette
-  contents: read
-
-jobs:
-  typecheck:
-    name: Types
-    uses: frappe/frappe/.github/workflows/_base-type-check.yml@develop
-
-  checkrun: # decides if success can be faked
-    name: Plan Tests
-    runs-on: ubuntu-latest
-    needs: typecheck  # type checks run first and must succeed
-    outputs:
-      build: ${{ steps.check-build.outputs.build }}
-    steps:
-      - name: Clone
-        uses: actions/checkout@v4
-      - name: Check if unit tests should be run
-        id: check-build
-        run: |
-          python "${GITHUB_WORKSPACE}/.github/helper/roulette.py"
-        env:
-          TYPE: "server"
-          PR_NUMBER: ${{ github.event.number }}
-          REPO_NAME: ${{ github.repository }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-  test:
-    name: Tests
-    uses: frappe/frappe/.github/workflows/_base-server-tests.yml@develop
-    with:
-      enable-postgres: true  # This will test against both MariaDB and PostgreSQL
-      parallel-runs: 2
-      enable-coverage: ${{ github.event_name != 'pull_request' }}
-      fake-success: ${{ needs.checkrun.outputs.build != 'strawberry' }}
-    needs: checkrun  # runs only after checkrun, but runs in parallel with migratek
-    secrets: inherit  # inherit secrets from the calling workflow, e.g. secrets.SENTRY_DSN
-
-  migrate:
-    name: Migration
-    needs: checkrun  # runs only after checkrun, but runs in parallel with migrate
-    uses: frappe/frappe/.github/workflows/_base-migration.yml@develop
-    with:
-      python-version: '3.10'
-      node-version: 20
-      fake-success: ${{ needs.checkrun.outputs.build != 'strawberry' }}
-
-  coverage:  # uploads coverage data with the secret
-    name: Coverage Wrap Up
-    needs: [test, checkrun]
-    runs-on: ubuntu-latest
-    if: ${{ github.event_name != 'pull_request' }}
-    steps:
-      - name: Clone
-        uses: actions/checkout@v4
-      - name: Download artifacts
-        uses: actions/download-artifact@v4.1.8
-      - name: Upload coverage data
-        uses: codecov/codecov-action@v4
-        with:
-          name: Server
-          token: ${{ secrets.CODECOV_TOKEN }}
-          fail_ci_if_error: true
-          verbose: true
-          flags: server
-  dispatch:
-    runs-on: "ubuntu-latest"
-    needs: [test, migrate]  # only if tests succeeded
-    # and only if label 'trigger-downstream-ci' is set
-    if: ${{ contains( github.event.pull_request.labels.*.name, 'trigger-downstream-ci') }}
-    strategy:
-      matrix:
-        repo:
-          # repos can subscribe by adding themselves here
-          - frappe/erpnext
-          - frappe/lending
-          - frappe/hrms
-    steps:
-      - name: Dispatch Downstream CI (if supported)
-        uses: peter-evans/repository-dispatch@v3
-        with:
-          token: ${{ secrets.CI_PAT }}
-          repository: ${{ matrix.repo }}
-          event-type: frappe-framework-change
-          client-payload: '{"frappe_sha": "${{ github.sha }}"}'  # see above, frappe_sha is set as FRAPPE_BRANCH for downstream checkout
-
-```
-
-</details>
-
-## TIP: Use these for checks, e.g. 
+## TIP: Use these for checks
 ```
 Server / Migration / Success
 Server / Tests / Success
@@ -253,3 +143,37 @@ Additionally, typically:
 ```
 Linters / Pre Commit
 ```
+
+## TIP: Capture and run on upstream changes
+
+1. Catpture the event in your flow
+```yaml
+  repository_dispatch:
+    types: [frappe-framework-change]  # capture this event
+```
+2. Add your repo to the emitter, inside: https://github.com/frappe/frappe/blob/develop/.github/workflows/server-tests.yml
+
+```yaml
+  dispatch:
+    runs-on: "ubuntu-latest"
+    needs: [test, migrate]
+    if: ${{ contains( github.event.pull_request.labels.*.name, 'trigger-downstream-ci') }}
+    strategy:
+      matrix:
+        repo:
+          # add your repo here
+          - frappe/erpnext
+          - frappe/lending
+          - frappe/hrms
+    steps:
+      - name: Dispatch Downstream CI (if supported)
+        uses: peter-evans/repository-dispatch@v3
+        with:
+          token: ${{ secrets.CI_PAT }}
+          repository: ${{ matrix.repo }}
+          event-type: frappe-framework-change
+          client-payload: '{"frappe_sha": "${{ github.sha }}"}'
+```
+
+3. Ensure the user behind the token `secrets.CI_PAT` has proper permissions
+See: https://github.com/peter-evans/repository-dispatch?tab=readme-ov-file#token
