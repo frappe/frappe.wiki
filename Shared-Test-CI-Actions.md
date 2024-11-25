@@ -133,15 +133,15 @@ By customizing these options, you can tailor the shared workflows to suit the sp
 
 ## TIP: Use these for checks
 ```
-Server / Migration / Success
-Server / Tests / Success
-UI / Tests (Cypress) / Success
+Migration / Success
+Tests / Success
+Tests (Cypress) / Success
 ```
 
 Additionally, typically: 
 
 ```
-Linters / Pre Commit
+Pre Commit
 ```
 
 ## TIP: Capture and run on upstream changes
