@@ -236,3 +236,16 @@ jobs:
           client-payload: '{"frappe_sha": "${{ github.sha }}"}'  # see above, frappe_sha is set as FRAPPE_BRANCH for downstream checkout
 
 ```
+
+## TIP: Use these for checks, e.g. 
+```
+Server / Migration / Success
+Server / Tests / Success
+UI / Tests (Cypress) / Success
+```
+
+Additionally, typically: 
+
+```
+Linters / Pre Commit
+```
