@@ -146,6 +146,8 @@ Linters / Pre Commit
 
 ## TIP: Capture and run on upstream changes
 
+You're counting on that a collaborative upstream developer adds the `trigger-downstream-ci` label to a PR according to risk asessment.
+
 1. Catpture the event in your flow
 ```yaml
   repository_dispatch:
