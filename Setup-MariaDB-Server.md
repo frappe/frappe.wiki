@@ -67,7 +67,14 @@ SELECT `User`, `Grant_priv` FROM `mysql`.`user` WHERE `User` = 'admin';
 UPDATE `mysql`.`user` SET `Grant_priv` = 'Y' WHERE `User` = 'admin';
 SELECT `User`, `Grant_priv` FROM `mysql`.`user`;
 FLUSH PRIVILEGES;
-``` 
+```
+
+For 10.11+ use
+
+```shell
+GRANT ALL PRIVILEGES ON *.* TO 'admin'@'%' WITH GRANT OPTION;
+FLUSH PRIVILEGES;
+```
 
 ### Setup Firewall Rules
 
