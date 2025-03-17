@@ -334,3 +334,7 @@ If you used these function custom UI you might have to make the following change
 + });
 
 ```
+
+### Override whitelisted method
+
+The execution order of the `override_whitelisted_methods` hook changes. In v14, the first override was used. Starting from v15, the last override will be used. https://github.com/frappe/frappe/pull/22532
