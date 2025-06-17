@@ -62,3 +62,9 @@ def on_doctype_update():
 ### Country code
 
 Until now you could add almost any data as **Country**. Now it's necessary to set the _Code_ field and we'll check that it's valid according to ISO 3166 ALPHA-2.
+
+### `frappe.flags.in_test` is deprecated, use `frappe.in_test`
+
+If you've used `frappe.flags.in_test` in your code for evaluating whether it is being run as a part of a test, replace it with `frappe.in_test` instead. `frappe.flags.in_test` will be removed in a future release. ([PR](https://github.com/frappe/frappe/pull/32960))
+
+If you're changing the value of `frappe.flags.in_test` in your code, use `frappe.utils.tests.toggle_test_mode` to do so. This is set both `frappe.in_test` and `frappe.flags.in_test`.
