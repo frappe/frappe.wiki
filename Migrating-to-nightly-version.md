@@ -67,4 +67,4 @@ Until now you could add almost any data as **Country**. Now it's necessary to se
 
 If you've used `frappe.flags.in_test` in your code for evaluating whether it is being run as a part of a test, replace it with `frappe.in_test` instead. `frappe.flags.in_test` will be removed in a future release. ([PR](https://github.com/frappe/frappe/pull/32960))
 
-If you're changing the value of `frappe.flags.in_test` in your code, use `frappe.utils.tests.toggle_test_mode` to do so. This is set both `frappe.in_test` and `frappe.flags.in_test`.
+If you're changing the value of `frappe.flags.in_test` in your code, use `frappe.utils.tests.toggle_test_mode` to do so. This will set both `frappe.in_test` and `frappe.flags.in_test`.
