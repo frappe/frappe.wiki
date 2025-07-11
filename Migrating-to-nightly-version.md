@@ -68,3 +68,13 @@ Until now you could add almost any data as **Country**. Now it's necessary to se
 If you've used `frappe.flags.in_test` in your code for evaluating whether it is being run as a part of a test, replace it with `frappe.in_test` instead. `frappe.flags.in_test` will be removed in a future release. ([PR](https://github.com/frappe/frappe/pull/32960))
 
 If you're changing the value of `frappe.flags.in_test` in your code, use `frappe.tests.utils.toggle_test_mode` to do so. This will set both `frappe.in_test` and `frappe.flags.in_test`.
+
+
+### `db.get_value` casts single doctype results
+
+So far `db.get_value` always returned strings because that's how single doctypes are stored in database. This has been changed to avoid unexpected surprises when using `db.get_value` on single doctypes. If your code assumed previous behaviour, then you'll likely have to change it.
+
+```diff
+- if frappe.db.get_value("Settings", "Settings", "enabled") == "1":
++ if frappe.db.get_value("Settings", "Settings", "enabled") == 1:
+```
