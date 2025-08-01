@@ -78,3 +78,10 @@ So far `db.get_value` always returned strings because that's how single doctypes
 - if frappe.db.get_value("Settings", "Settings", "enabled") == "1":
 + if frappe.db.get_value("Settings", "Settings", "enabled") == 1:
 ```
+
+### SQL function syntax changes
+
+After https://github.com/frappe/frappe/pull/32381, you may require some changes based on how you called functions, like `sum`, like:
+
+- https://github.com/frappe/hrms/pull/3273
+- https://github.com/frappe/lending/pull/728
