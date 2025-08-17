@@ -2,6 +2,12 @@ This page is intended to make it easier for users who maintain custom apps/forks
 
 ---
 
+## Separating modules from frappe into new apps
+
+Continuing last year's trend some more modules have been moved out as separate apps 
+
+- [Event Streaming](https://github.com/frappe/event_streaming) (removed in [#17910](https://github.com/frappe/frappe/pull/17910))
+
 ### Lazy loading images on website
 
 Browsers now support the lazy loading of images natively. If you were using Framework's lazy loading trick you can simply replace it with native lazy loading. 
