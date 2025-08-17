@@ -2,6 +2,12 @@ This page is intended to make it easier for users who maintain custom apps/forks
 
 ---
 
+## Separating modules from frappe into new apps
+
+Continuing last year's trend. some more modules have been moved out as separate apps:
+
+- [Energy Points](https://github.com/frappe/eps) (removed in [#32040](https://github.com/frappe/frappe/pull/32040))
+
 ### Removed view-specific translations
 
 In the previous versions it was possible to add translations for a specific view only. For this, the `get_translated_dict` hook was used. In the previous versions we started sending all translations regardless of the view. Now we also removed the `get_translated_dict` hook. If you included view-specific translations in this way, please move them to your app's translation files.
