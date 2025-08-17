@@ -7,7 +7,6 @@ This page is intended to make it easier for users who maintain custom apps/forks
 Continuing last year's trend some more modules have been moved out as separate apps 
 
 - [Event Streaming](https://github.com/frappe/event_streaming) (removed in [#17910](https://github.com/frappe/frappe/pull/17910))
-- [Energy Points](https://github.com/frappe/eps) (removed in [#32040](https://github.com/frappe/frappe/pull/32040))
 
 ### Lazy loading images on website
 
