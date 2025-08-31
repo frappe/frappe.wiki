@@ -91,3 +91,7 @@ After https://github.com/frappe/frappe/pull/32381, you may require some changes 
 
 - https://github.com/frappe/hrms/pull/3273
 - https://github.com/frappe/lending/pull/728
+
+### Transaction Log
+
+The DocType **Transaction Log** has been removed, along with the related "Transaction Log Report". This was used as a regional compliance feature for France and Germany, but it turned out to be insufficient/redundant. ([Removal PR](https://github.com/frappe/frappe/pull/33844))
