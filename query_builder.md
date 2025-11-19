@@ -1,0 +1,149 @@
+# Migration Guide: Query Builder Refactor
+
+This guide outlines how to migrate your code to adapt to the recent Query Builder refactor in Frappe. The core change is that `frappe.get_list` and `frappe.get_all` now use the Pypika-based Query Builder internally. This enforces stricter parsing of fields and filters to prevent SQL injection and ensure consistency. We've tried to maintain backwards compatibility where possible to minimize the changes a developer would have to make.
+
+## Biggest change: function usage
+
+- You might have been using raw SQL strings for functions (e.g., `sum(field) as alias`). This is no longer supported.
+- You need to use the new dict-based syntax for this.
+
+### Old Code
+```python
+frappe.get_all(
+    "Stock Ledger Entry",
+    fields=["sum(actual_qty) as qty_after_transaction", "sum(stock_value_difference) as stock_value"],
+    filters=filters
+)
+```
+
+### New Code
+```python
+frappe.get_all(
+    "Stock Ledger Entry",
+    fields=[
+        {"SUM": "actual_qty", "as": "qty_after_transaction"},
+        {"SUM": "stock_value_difference", "as": "stock_value"},
+    ],
+    filters=filters
+)
+```
+
+---
+
+- Alternatively, you could also use the pypika functions directly. This might be required in some more complex scenarios.
+
+### Old Code
+```python
+frappe.db.get_all(
+			"GL Entry",
+			filters={"account": self.debtors_usd, "is_cancelled": 0},
+			fields=["sum(debit)-sum(credit) as balance"],
+)
+```
+
+### New Code
+```python
+from frappe.query_builder import DocType, functions
+gl = DocType("GL Entry")
+acc_balance = frappe.db.get_all(
+			"GL Entry",
+			filters={"account": self.debtors_usd, "is_cancelled": 0},
+			fields=[(functions.Sum(gl.debit) - functions.Sum(gl.credit)).as_("balance")],
+)
+```
+
+---
+
+- Depending on your usage, some functions like `IFNULL` may need a pypika `Field` as an argument.
+
+### Old Code
+```python
+frappe.get_all(
+		"Item",
+		fields="name",
+		filters={"name": ("in", list(items.keys())), "ifnull(is_stock_item, 0)": 0},
+		as_list=1,
+	)
+```
+
+### New Code
+```python
+non_stock_items = frappe.get_all(
+		"Item",
+		fields="name",
+		filters=[
+			["name", "in", list(items.keys())],
+			[IfNull(Field("is_stock_item"), 0), "=", 0],
+		],
+		as_list=1,
+	)
+```
+
+---
+
+- Some complex `order_by` expressions may require direct use of query builder now.
+
+### Old Code
+```python
+frappe.get_all(
+    "Stock Ledger Entry",
+    fields=["*"],
+    filters=filters,
+    order_by="timestamp(posting_date, posting_time), creation"
+)
+```
+
+### New Code
+```python
+from frappe.query_builder.functions import Timestamp
+
+sle = frappe.qb.DocType("Stock Ledger Entry")
+query = (
+    frappe.qb.from_(sle)
+    .select("*")
+    .where(sle.voucher_no == doc.name)
+    # ... add other filters
+    .orderby(Timestamp(sle.posting_date, sle.posting_time))
+    .orderby(sle.creation)
+    .run(as_dict=True)
+)
+```
+
+---
+## `distinct` fields
+
+- Due to stricter checks, you can't do things like `distinct field_name` in your field list. You need to pass the `distinct` boolean parameter instead.
+
+### Old Code
+```python
+frappe.get_all(
+    "Serial No",
+    fields=["distinct batch_no"],
+    filters=filters
+)
+```
+
+### New Code
+```python
+frappe.get_all(
+    "Serial No",
+    fields=["batch_no"],
+    filters=filters,
+    distinct=True
+)
+```
+
+---
+
+- Some raw SQL that might've worked in filters earlier would again require usage of query builder.
+
+### Old Code
+```python
+frappe.get_list("DocType", filters={"name": "like 'A%'"}) 
+```
+
+### New Code
+```python
+table = frappe.qb.DocType("DocType")
+frappe.qb.from_(table).select(table.name).where(table.name.like("A%")).run()
+```
