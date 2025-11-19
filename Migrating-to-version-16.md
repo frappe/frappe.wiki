@@ -104,7 +104,7 @@ Some references:
 - https://github.com/frappe/erpnext/pull/50550
 - https://github.com/frappe/hrms/pull/3741
 
-Please refer to [[query_builder]] to know more about the changes required.
+Please refer to [[query builder migration]] to know more about the changes required.
 
 ### Transaction Log
 
