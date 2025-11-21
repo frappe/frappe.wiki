@@ -110,10 +110,11 @@ Please refer to [[query builder migration]] to know more about the changes requi
 
 The DocType **Transaction Log** has been removed, along with the related "Transaction Log Report". This was used as a regional compliance feature for France and Germany, but it turned out to be insufficient/redundant. ([Removal PR](https://github.com/frappe/frappe/pull/33844))
 
-### `logout`, `web_logout` and `upload_file` methods now require POST
+### some whitelisted methods now require POST
 
-State-changing handler methods now only accept POST requests. If your client code calls these using GET, update to POST:
+State-changing methods now only accept POST requests. If your client code calls these using GET, update to POST:
 
 - `/api/method/logout`
 - `/api/method/web_logout`  
 - `/api/method/upload_file`
+- `/api/method/frappe.www.login.send_login_link`
