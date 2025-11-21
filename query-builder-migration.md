@@ -147,3 +147,56 @@ frappe.get_list("DocType", filters={"name": "like 'A%'"})
 table = frappe.qb.DocType("DocType")
 frappe.qb.from_(table).select(table.name).where(table.name.like("A%")).run()
 ```
+
+---
+
+## JSON filters
+
+Filters in Dashboard Charts, Number Cards, and other JSON configurations previously allowed a 5th element that was deprecated. This has been removed as the query builder now strictly validates filter formats.
+
+### Old Code (JSON)
+```json
+{
+  "filters_json": "[[\"Employee\",\"status\",\"=\",\"Active\",false]]"
+}
+```
+
+### New Code (JSON)
+```json
+{
+  "filters_json": "[[\"Employee\",\"status\",\"=\",\"Active\"]]"
+}
+```
+
+The 5th element (typically `false`) had no effect and has been removed. Filters must now be either:
+- 2 elements: `[field, value]` (implies `=` operator)
+- 3 elements: `[field, operator, value]`
+- 4 elements: `[doctype, field, operator, value]` (explicit doctype)
+
+---
+
+## Using IfNull in filters
+
+When you need to check if a field is null or empty, use the `IfNull` function from `frappe.query_builder.functions`. The field name must be wrapped with `Field()` to properly reference the column.
+
+### Old Code
+```python
+filters = [
+    ['ifnull(`parent_task`, "")', "=", ""]
+]
+```
+
+### New Code
+```python
+from frappe.query_builder import Field, functions
+
+filters = [
+    functions.IfNull(Field("parent_task"), "") == ""
+]
+```
+
+**Note:** You can use either:
+- Criterion format: `IfNull(Field("field"), "") == ""` (recommended for function-based filters)
+- List format: `["field", "=", value]` (for simple field comparisons)
+
+Both the 3-element `[field, operator, value]` and 4-element `[doctype, field, operator, value]` formats are valid. The 4-element format is more explicit and useful when dealing with complex queries involving multiple doctypes.
