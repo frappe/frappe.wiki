@@ -129,3 +129,11 @@ The JS code of Reports / Dashboard Charts / Pages was earlier embedded inline in
 ## Removed the "Transaction Log" DocType
 
 It has been used by ERPNext but is no longer needed there. See https://github.com/frappe/erpnext/wiki/Migration-Guide-To-ERPNext-Version-16#germany-no-transaction-logs for details. (Removed in [#33844](https://github.com/frappe/frappe/pull/33844))
+
+## Map view behaves like list view
+
+The map view (the one reachable via view switcher, not be be confused with a "Geolocation" field) now behaves like the list view, only that it renders the rows on a map.
+
+Previously, we'd try to render all entries at once, which degraded performance when there were many. Now we just render the usual 20 list items, with the option to load more, or set filters.
+
+Details: [#32207](https://github.com/frappe/frappe/pull/32207)
