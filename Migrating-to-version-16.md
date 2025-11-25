@@ -118,3 +118,10 @@ State-changing methods now only accept POST requests. If your client code calls 
 - `/api/method/web_logout`  
 - `/api/method/upload_file`
 - `/api/method/frappe.www.login.send_login_link`
+
+### Changes to how JS code for Reports, Dashboard Charts and Pages is loaded
+
+The JS code of Reports / Dashboard Charts / Pages was earlier embedded inline in a script tag. This led to variables created in these files polluting the global scope. That led to [conflicts when variables of the same name were used across different reports](https://github.com/frappe/frappe/pull/33973). Starting v16, we are changing how these JS files are loaded - now they will be evaluated as [IIFEs](https://developer.mozilla.org/en-US/docs/Glossary/IIFE). If your code relied on this behaviour to intentionally change global scope, you will need to update it. Albeit not recommended, you can still change global scope from these files by explicitly mutating [the `window` object](https://developer.mozilla.org/en-US/docs/Web/API/Window).
+
+
+- [PR](https://github.com/frappe/frappe/pull/33973)
