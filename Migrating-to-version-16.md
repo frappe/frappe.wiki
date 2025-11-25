@@ -125,3 +125,7 @@ The JS code of Reports / Dashboard Charts / Pages was earlier embedded inline in
 
 
 - [PR](https://github.com/frappe/frappe/pull/33973)
+
+## Removed the "Transaction Log" DocType
+
+It has been used by ERPNext but is no longer needed there. See https://github.com/frappe/erpnext/wiki/Migration-Guide-To-ERPNext-Version-16#germany-no-transaction-logs for details. (Removed in [#33844](https://github.com/frappe/frappe/pull/33844))
