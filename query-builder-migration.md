@@ -135,17 +135,23 @@ frappe.get_all(
 
 ---
 
-- Some raw SQL that might've worked in filters earlier would again require usage of query builder.
+- Some syntax that might've worked in filters earlier would again require usage of query builder.
 
 ### Old Code
 ```python
-frappe.get_list("DocType", filters={"name": "like 'A%'"}) 
+ frappe.get_list("Loyalty Program", filters={
+      "ifnull(to_date, '2500-01-01')": [">=", today()]
+  })
 ```
 
 ### New Code
 ```python
-table = frappe.qb.DocType("DocType")
-frappe.qb.from_(table).select(table.name).where(table.name.like("A%")).run()
+  from frappe.query_builder import Field
+  from frappe.query_builder.functions import IfNull
+
+  frappe.get_list("Loyalty Program", filters=[
+      [IfNull(Field("to_date"), "2500-01-01"), ">=", today()]
+  ])
 ```
 
 ---
