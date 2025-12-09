@@ -206,3 +206,8 @@ filters = [
 - List format: `["field", "=", value]` (for simple field comparisons)
 
 Both the 3-element `[field, operator, value]` and 4-element `[doctype, field, operator, value]` formats are valid. The 4-element format is more explicit and useful when dealing with complex queries involving multiple doctypes.
+
+## `run` parameter
+
+Previously, `run=0` or `run=False` would return a string query. Now, `run=False` returns a `QueryBuilder` object, which can be further manipulated or executed.
+If you want the string query, you can do `query.get_sql()`.
