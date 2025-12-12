@@ -2,7 +2,7 @@ This page is intended to make it easier for users who maintain custom apps/forks
 
 ---
 
-## Separating modules from frappe into new apps
+### Separating modules from frappe into new apps
 
 Continuing last year's trend. some more modules have been moved out as separate apps:
 
@@ -126,11 +126,11 @@ The JS code of Reports / Dashboard Charts / Pages was earlier embedded inline in
 
 - [PR](https://github.com/frappe/frappe/pull/33973)
 
-## Removed the "Transaction Log" DocType
+### Removed the "Transaction Log" DocType
 
 It has been used by ERPNext but is no longer needed there. See https://github.com/frappe/erpnext/wiki/Migration-Guide-To-ERPNext-Version-16#germany-no-transaction-logs for details. (Removed in [#33844](https://github.com/frappe/frappe/pull/33844))
 
-## Map view now behaves like list view
+### Map view now behaves like list view
 
 The map view (the one reachable via view switcher, not be be confused with a "Geolocation" field) now behaves like the list view, only that it renders the rows on a map.
 
