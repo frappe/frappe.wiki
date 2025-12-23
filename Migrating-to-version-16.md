@@ -152,3 +152,11 @@ The default output format for the `bench version` command has been changed from 
 If your scripts or tools parse the output of `bench version`, you may need to update them to handle the new format or explicitly specify the format using `-f legacy`.
 
 Reference: [#33621](https://github.com/frappe/frappe/pull/33621)
+
+### `meta.get_valid_columns()` now excludes virtual fields
+
+The `get_valid_columns()` method on DocType meta now skips virtual fields. Previously, virtual fields were included in the list of valid columns returned by this method.
+
+If your code relied on virtual fields being present in `meta.get_valid_columns()`, you will need to update it to handle this change.
+
+Reference: [#27553](https://github.com/frappe/frappe/pull/27553)
