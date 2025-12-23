@@ -135,6 +135,24 @@ frappe.get_all(
 
 ---
 
+## Using Raw Values or Literals in Fields
+
+For selecting literal values or constants in your fields, use Pypika's `ValueWrapper` to wrap raw values.
+
+### Old Code
+```python
+fields=["'Leave Application' as doctype"]
+```
+
+### New Code
+```python
+from pypika.terms import ValueWrapper
+
+fields=[ValueWrapper("Leave Application").as_("doctype")]
+```
+
+---
+
 - Some syntax that might've worked in filters earlier would again require usage of query builder.
 
 ### Old Code
