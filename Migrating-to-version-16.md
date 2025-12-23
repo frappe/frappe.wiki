@@ -141,3 +141,14 @@ The map view (the one reachable via view switcher, not be be confused with a "Ge
 Previously, we'd try to render all entries at once, which degraded performance when there were many. Now we just render the usual 20 list items, with the option to load more, or set filters.
 
 Details: [#32207](https://github.com/frappe/frappe/pull/32207)
+
+### `bench version` command default output format changed
+
+The default output format for the `bench version` command has been changed from `legacy` to `plain`.
+
+- `legacy`: Shows only app name and version (e.g., `frappe 16.0.0-dev`)
+- `plain`: Shows app name, version, branch, and commit (e.g., `frappe 16.0.0-dev version-16-beta (4e51106)`)
+
+If your scripts or tools parse the output of `bench version`, you may need to update them to handle the new format or explicitly specify the format using `-f legacy`.
+
+Reference: [#33621](https://github.com/frappe/frappe/pull/33621)
