@@ -2,6 +2,14 @@ This page is intended to make it easier for users who maintain custom apps/forks
 
 ---
 
+### The minimum version of our core dependencies (Python and NodeJS) have been bumped. You will now require:
+
+- Python 3.14+
+- NodeJS 24+
+
+You can find more information about the installation process [here](https://docs.frappe.io/framework/user/en/installation).
+
+
 ### Separating modules from frappe into new apps
 
 Continuing last year's trend. some more modules have been moved out as separate apps:
