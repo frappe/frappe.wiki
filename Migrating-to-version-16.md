@@ -178,3 +178,8 @@ This is an internal data structure used to cache values fetched from the databas
 ```
 
 Reference: https://github.com/frappe/frappe/commit/27e8561197d85f67b63b965c3ef63b2182a37533
+
+
+### `db.count(..., cache=True)` now works like `db.get_value(..., cache=True)`
+
+Previously, `db.count` cache was stored in Redis, which was inconsistent with other db APIs. Now the cache is stored in `value_cache` and gets evicted after the current transaction is complete.
