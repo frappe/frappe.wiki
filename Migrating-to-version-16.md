@@ -197,3 +197,22 @@ GeoIP guessing using the MaxMind database was built into Framework. This was out
 
 Reference: https://github.com/frappe/frappe/commit/daa52b8802fccd9bfab445c980648f11b3fc1236
 
+
+### Site config and common site configs are cached
+
+Both configs are cached for up to one minute, so changing them won't immediately have an effect on running workers. This change was done to improve performance while serving requests.
+
+### `utils.caching.site_cache` doesn't support unhashable arguments
+
+Supporting hashable arguments like dictionaries required serializing arguments to a format like JSON. This rarely used use-case adds overhead and makes caching slower.
+
+e.g. Following function won't support caching.
+
+```
+@site_cache
+def cacheable_function(argument: dict)
+```
+
+
+
+
