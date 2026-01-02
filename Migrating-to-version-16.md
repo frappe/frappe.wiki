@@ -183,3 +183,10 @@ Reference: https://github.com/frappe/frappe/commit/27e8561197d85f67b63b965c3ef63
 ### `db.count(..., cache=True)` now works like `db.get_value(..., cache=True)`
 
 Previously, `db.count` cache was stored in Redis, which was inconsistent with other db APIs. Now the cache is stored in `value_cache` and gets evicted after the current transaction is complete.
+
+Reference: https://github.com/frappe/frappe/commit/2d1491881471ec75099c4d1bbbd13f807b6fc786
+
+### System Console permissions
+
+System console is now only available to `Administrator` user by default. You can grant access to other roles by updating permissions using Role Permission Manager. 
+
