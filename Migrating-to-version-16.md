@@ -216,7 +216,7 @@ def cacheable_function(argument: dict)
 
 ### `override_doctype` hook must use an extended class
 
-If you override a class using this hook, then your class must inherit from the overridden class. This restriction was added to prevent customisations from severely breaking original code.
+If you override a class using this hook, then your class must inherit from the overridden class. This restriction was added to prevent customisations from severely breaking the original code.
 
-
+Reference: https://github.com/frappe/frappe/pull/26152
 
