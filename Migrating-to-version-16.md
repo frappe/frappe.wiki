@@ -166,3 +166,15 @@ Reference: [#27553](https://github.com/frappe/frappe/pull/27553)
 
 
 `get_doc` implicitly used to update any key-value provided as an argument to the fetched document from the database. This behaviour was confusing and never intentionally used. It's now removed.
+
+
+### `db.value_cache` data structure change. 
+
+This is an internal data structure used to cache values fetched from the database. The structure has been changed from a flat dictionary to a nested defaultdict. 
+
+```diff
+- frappe.db.value_cache.pop(("User", "Guest", "full_name"), None)
++ frappe.db.value_cache["User"]["Guest"].pop("full_name", None)
+```
+
+Reference: https://github.com/frappe/frappe/commit/27e8561197d85f67b63b965c3ef63b2182a37533
