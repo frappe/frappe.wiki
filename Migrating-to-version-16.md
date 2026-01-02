@@ -160,3 +160,9 @@ The `get_valid_columns()` method on DocType meta now skips virtual fields. Previ
 If your code relied on virtual fields being present in `meta.get_valid_columns()`, you will need to update it to handle this change.
 
 Reference: [#27553](https://github.com/frappe/frappe/pull/27553)
+
+
+### `get_doc(doctype, name, field=value)` doesn't update values
+
+
+`get_doc` implicitly used to update any key-value provided as an argument to the fetched document from the database. This behaviour was confusing and never intentionally used. It's now removed.
