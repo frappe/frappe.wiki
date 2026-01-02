@@ -190,3 +190,10 @@ Reference: https://github.com/frappe/frappe/commit/2d1491881471ec75099c4d1bbbd13
 
 System console is now only available to `Administrator` user by default. You can grant access to other roles by updating permissions using Role Permission Manager. 
 
+
+### GeoIP features are removed
+
+GeoIP guessing using the MaxMind database was built into Framework. This was outdated and unreliable; it's now removed from Framework.
+
+Reference: https://github.com/frappe/frappe/commit/daa52b8802fccd9bfab445c980648f11b3fc1236
+
