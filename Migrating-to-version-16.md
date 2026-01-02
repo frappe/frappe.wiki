@@ -220,3 +220,6 @@ If you override a class using this hook, then your class must inherit from the o
 
 Reference: https://github.com/frappe/frappe/pull/26152
 
+### `frappe.sendmail(..., now=True)` does not commit transaction
+
+Database transaction was implicitly committed by `frappe.sendmail` which resulted in unexpected bugs. This behaviour is now rectified and as a result you might notice some changes not getting committed. If you desired those changes, then you'll have to manually commit transaction.
