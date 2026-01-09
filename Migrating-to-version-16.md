@@ -230,7 +230,7 @@ Previously, the time field would take the current time even if no value was set.
 
 Reference: https://github.com/frappe/frappe/pull/33515
 
-### handle `!= None` condition correctly in `db_query`
+### Handle `!= None` condition correctly in `db_query`
 
 There was an issue in the query builder where the "not equal" (`!=`) condition was not handled correctly when the value is `None`. Previously, filtering with `!= None` would not generate the expected SQL `IS NOT NULL` clause, which could lead to incorrect query results.
 
