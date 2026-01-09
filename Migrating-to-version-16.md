@@ -223,3 +223,15 @@ Reference: https://github.com/frappe/frappe/pull/26152
 ### `frappe.sendmail(..., now=True)` does not commit transaction
 
 Database transaction was implicitly committed by `frappe.sendmail` which resulted in unexpected bugs. This behaviour is now rectified and as a result you might notice some changes not getting committed. If you desired those changes, then you'll have to manually commit transaction.
+
+### Default value removed from the time field
+
+Previously, the time field would take the current time even if no value was set. Now, it will only take the current time if "Now" is specified in the options.
+
+Reference: https://github.com/frappe/frappe/pull/33515
+
+### handle `!= None` condition correctly in `db_query`
+
+There was an issue in the query builder where the "not equal" (`!=`) condition was not handled correctly when the value is `None`. Previously, filtering with `!= None` would not generate the expected SQL `IS NOT NULL` clause, which could lead to incorrect query results.
+
+Reference: https://github.com/frappe/frappe/pull/34207
