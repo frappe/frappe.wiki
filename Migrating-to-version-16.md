@@ -257,3 +257,38 @@ Reference: https://github.com/frappe/frappe/pull/33515
 There was an issue in the query builder where the "not equal" (`!=`) condition was not handled correctly when the value is `None`. Previously, filtering with `!= None` would not generate the expected SQL `IS NOT NULL` clause, which could lead to incorrect query results.
 
 Reference: https://github.com/frappe/frappe/pull/34207
+
+## List View
+
+#### Awesome Bar
+
+The design of Awesome Bar has been updated. It now resides in the sidebar. You can open it from there or use the shortcut `cmd + k`. It opens in a popup like a command palette and includes icons to improve the user experience. Here’s a quick demo.
+
+https://github.com/user-attachments/assets/02b68696-756c-437e-ace7-3b0d06d93478
+
+
+#### Platform and User Settings
+
+The user profile and settings have moved to the bottom of the sidebar. Notifications now appear in the sidebar with a cleaner list view replacing the old popup. Help and other system related settings can now be accessed at the top of the sidebar.
+
+https://github.com/user-attachments/assets/19783bdd-11f1-4228-ac08-3b68f70f393a
+
+#### List Sidebar
+
+Another major update in the List View is the removal of the right sidebar. Again this was done to make better use of screen real estate.
+
+**Saved Filters**
+
+Saved filters are now on the top of the list view, making it easier to access and allowing users to create new filters quickly.
+
+https://github.com/user-attachments/assets/b2e348ca-2e80-495a-b44c-a15932cf2f1e
+
+
+**Customize Filters**
+
+Previously, adding a field to quick filters required going through Customize Form or you had to edit the DocType manually.
+
+Now, Users can select quick filters directly from the List View itself, and these settings are user-specific, so other users won’t be affected. 
+
+https://github.com/user-attachments/assets/011bc29e-2268-4e94-a803-027592a01fd0
+
