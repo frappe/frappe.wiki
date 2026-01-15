@@ -41,6 +41,11 @@ Continuing last year's trend. some more modules have been moved out as separate 
 - [Backup Integrations](https://github.com/frappe/offsite_backups) (removed in [#32351](https://github.com/frappe/frappe/pull/32351))
 - [Blog](https://github.com/frappe/blog) (removed in [#32737](https://github.com/frappe/frappe/pull/32737))
 
+### `frappe.db.commit()` is not supported from document hooks
+
+Document hooks setup via `hooks.py` can not commit a database transaction anymore. This change was done to avoid data integrity issues, and it's recommended to not bypass this.
+
+
 ### Removed view-specific translations
 
 In the previous versions it was possible to add translations for a specific view only. For this, the `get_translated_dict` hook was used. In the previous versions we started sending all translations regardless of the view. Now we also removed the `get_translated_dict` hook. If you included view-specific translations in this way, please move them to your app's translation files.
