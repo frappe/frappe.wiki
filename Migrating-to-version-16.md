@@ -263,7 +263,7 @@ There was an issue in the query builder where the "not equal" (`!=`) condition w
 
 Reference: https://github.com/frappe/frappe/pull/34207
 
-## List View
+### List View
 
 #### Awesome Bar
 
@@ -297,3 +297,6 @@ Now, Users can select quick filters directly from the List View itself, and thes
 
 https://github.com/user-attachments/assets/011bc29e-2268-4e94-a803-027592a01fd0
 
+### HTML sanitization
+
+In v15 `frappe.utils.sanitize_html` used `bleach`, which replaced forbidden tags with character codes so that `<iframe href="example.com">` would render this literal text instead of showing the iframe. In v16, we use `nh3.clean`, which completely strips forbidden tags.
