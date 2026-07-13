@@ -17,3 +17,10 @@ doc.save()
 ```
 
 Reference: [#37009](https://github.com/frappe/frappe/pull/37009)
+
+
+### Only icons in the Lucide icon set are now supported
+
+If you custom app uses icons belonging to either Font Awesome, Octicons, Espresso (es-), or Timeless icons - they need to be changed to relevant icons in [Lucide](https://lucide.dev). Use the `frappe.utils.icon()` helper method in most places instead of direct `<svg>` tags. 
+
+Reference: [#40571](https://github.com/frappe/frappe/pull/40571)
