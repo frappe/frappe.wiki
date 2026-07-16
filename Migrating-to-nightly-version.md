@@ -51,4 +51,4 @@ Prefer passing the owning **DocType** as context so per-DocType **Translation** 
 
 If you only store labels for later translation (for example report columns), keep calling `get_label()` without wrapping them.
 
-Default field labels in `DEFAULT_FIELD_LABELS` are marked with `_noop()` so gettext still extracts them. `_noop` returns the original string and does not look up a translation.
+Default field labels in `DEFAULT_FIELD_LABELS` are marked with `N_()` so gettext still extracts them. `N_` returns the original string and does not look up a translation.
