@@ -24,3 +24,31 @@ Reference: [#37009](https://github.com/frappe/frappe/pull/37009)
 If you custom app uses icons belonging to either Font Awesome, Octicons, Espresso (es-), or Timeless icons - they need to be changed to relevant icons in [Lucide](https://lucide.dev). Use the `frappe.utils.icon()` helper method in most places instead of direct `<svg>` tags. 
 
 Reference: [#40571](https://github.com/frappe/frappe/pull/40571)
+
+### `get_label` returns untranslated source labels
+
+`meta.get_label()` (Python) and `frappe.meta.get_label()` (JavaScript) now always return the **untranslated** English source label. Previously, default field labels (`creation`, `owner`, `modified`, …) were translated inside these helpers, while normal DocField labels were not.
+
+Translate at the presentation boundary instead:
+
+```python
+# Before — unreliable: default fields were already translated, DocFields were not
+label = meta.get_label(fieldname)
+
+# After
+label = _(meta.get_label(fieldname), context=doctype)
+```
+
+```js
+// Before — unreliable for the same reason
+const label = frappe.meta.get_label(doctype, fieldname);
+
+// After
+const label = __(frappe.meta.get_label(doctype, fieldname), null, doctype);
+```
+
+Prefer passing the owning **DocType** as context so per-DocType **Translation** overrides keep working.
+
+If you only store labels for later translation (for example report columns), keep calling `get_label()` without wrapping them.
+
+Default field labels in `DEFAULT_FIELD_LABELS` are marked with `_noop()` so gettext still extracts them. `_noop` returns the original string and does not look up a translation.
