@@ -300,3 +300,25 @@ https://github.com/user-attachments/assets/011bc29e-2268-4e94-a803-027592a01fd0
 ### HTML sanitization
 
 In v15 `frappe.utils.sanitize_html` used `bleach`, which replaced forbidden tags with character codes so that `<iframe href="example.com">` would render this literal text instead of showing the iframe. In v16, we use `nh3.clean`, which completely strips forbidden tags.
+
+### Tests
+
+`frappe.tests.utils.FrappeTestCase` is deprecated and will be removed in v17. Search the app for it and refactor every test class:
+
+- Import from `frappe.tests`, not `frappe.tests.utils`.
+- Use `IntegrationTestCase` when tests create, query, or save documents (including empty DocType stubs).
+- Use `UnitTestCase` only for in-memory logic that does not touch the database.
+
+```python
+from frappe.tests import IntegrationTestCase, UnitTestCase
+```
+
+Also migrate related test APIs while touching these files:
+
+- `test_dependencies` → `EXTRA_TEST_RECORD_DEPENDENCIES`
+- `test_ignore` → `IGNORE_TEST_RECORD_DEPENDENCIES`
+- `frappe.flags.in_test` → `frappe.in_test`
+
+If a class overrides `setUpClass`, it must call `super().setUpClass()`.
+
+See the [testing guide](https://github.com/frappe/frappe/wiki#testing-guide) for how `IntegrationTestCase` loads test records.
