@@ -301,6 +301,8 @@ https://github.com/user-attachments/assets/011bc29e-2268-4e94-a803-027592a01fd0
 
 In v15 `frappe.utils.sanitize_html` used `bleach`, which replaced forbidden tags with character codes so that `<iframe href="example.com">` would render this literal text instead of showing the iframe. In v16, we use `nh3.clean`, which completely strips forbidden tags.
 
+If your app relies on `bleach`, you need to declare the dependency yourself.
+
 ### Tests
 
 `frappe.tests.utils.FrappeTestCase` is deprecated and will be removed in v17. Search the app for it and refactor every test class:
