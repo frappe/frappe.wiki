@@ -52,3 +52,11 @@ Prefer passing the owning **DocType** as context so per-DocType **Translation** 
 If you only store labels for later translation (for example report columns), keep calling `get_label()` without wrapping them.
 
 Default field labels in `DEFAULT_FIELD_LABELS` are marked with `N_()` so gettext still extracts them. `N_` returns the original string and does not look up a translation.
+
+### PKCE is required for public OAuth clients
+
+An **OAuth Client** with `Token Endpoint Auth Method` set to `None` is a public client. It has no client secret, so the authorization code is the only credential in the token exchange. Anyone who intercepts that code can redeem it.
+
+Such a client must now send `code_challenge` and `code_challenge_method` to the authorize endpoint, and the matching `code_verifier` to the token endpoint. A request without a challenge fails at the authorize endpoint:
+
+`{"error": "invalid_request", "description": "Code challenge required."}`
