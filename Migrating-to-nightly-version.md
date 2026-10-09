@@ -60,3 +60,34 @@ An **OAuth Client** with `Token Endpoint Auth Method` set to `None` is a public 
 Such a client must now send `code_challenge` and `code_challenge_method` to the authorize endpoint, and the matching `code_verifier` to the token endpoint. A request without a challenge fails at the authorize endpoint:
 
 `{"error": "invalid_request", "description": "Code challenge required."}`
+
+### Report View: group by multiple fields and multiple aggregates
+
+Report View can group by several fields and show several aggregate columns: Count, Sum, Average, and the new Minimum and Maximum. Minimum and Maximum also accept Date, Datetime and Time fields, and "Created On" and "Last Updated On".
+
+The `group_by` key in Report JSON, in user settings and in the `_group_by` URL parameter is now:
+
+```json
+{
+    "group_by": ["`tabToDo`.`status`"],
+    "aggregates": [
+        {"aggregate_function": "count"},
+        {"aggregate_function": "sum", "aggregate_on": "`tabToDo`.`some_number`"}
+    ]
+}
+```
+
+The old format still loads. No migration is necessary. Reports and links that you save after the upgrade use the new format. If your app supports several major versions, export standard Report Builder reports from the oldest version that you support.
+
+Aggregate columns have the names `_aggregate_column`, `_aggregate_column_1`, `_aggregate_column_2`, and so on. The result is sorted by the first aggregate, descending.
+
+`save_report` rejects group by and aggregate fields from more than one child table. It also rejects an aggregate on a child table field without a group by field from the same child table.
+
+The totals row of Minimum and Maximum columns show the minimum or maximum of the groups, not their sum.
+
+For developers:
+
+- `Report.get_standard_report_order_by()` returns `(order_by, group_by, aggregate_fields)`. `aggregate_fields` maps each column alias to its query field.
+- `Report.build_standard_report_columns()` takes `(columns, aggregate_fields, group_by)`.
+- `frappe.ui.GroupBy` is rewritten. These properties are removed: `group_by_field`, `group_by_doctype`, `aggregate_function`, `aggregate_on`, `aggregate_on_field`, `aggregate_on_doctype` and the `<select>` elements. These methods are removed: `setup_group_by_area`, `toggle_aggregate_on_field`, `toggle_aggregate_on_field_display`, `get_group_by_field_label`. Use `get_settings()` and `apply_settings()`. `get_settings()` returns the new format.
+- `get_group_by_docfield()` needs the column fieldname.
