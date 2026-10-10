@@ -324,3 +324,15 @@ Also migrate related test APIs while touching these files:
 If a class overrides `setUpClass`, it must call `super().setUpClass()`.
 
 See the [testing guide](https://github.com/frappe/frappe/wiki#testing-guide) for how `IntegrationTestCase` loads test records.
+
+### Classic print formats are deprecated
+
+Version 16 adds the Print Format Editor. Classic print formats still open and print as before, but new ones can no longer be created, and they will stop working in version 17. Nothing is converted on `bench migrate`. HTML (Jinja) print formats are not affected.
+
+What do you as app developer need to do?
+
+- Convert your classic print formats to the Print Format Editor before version 17. Open the Print Format and use the convert button at the top. The old layout is kept as a backup, and the Print Format form can restore it.
+- For standard print formats shipped in your app, convert them in developer mode, then open them in the Print Format Editor and click **Save & Apply** so the format's JSON file in your app is updated.
+- If you added custom CSS for the classic layout (`.print-format`, `.section-break`, `.data-field`), rewrite it for the new layout (`.print-format-doc`, `.section`, `.field .label`, `.field .value`).
+- Converted formats render with Chromium, not wkhtmltopdf. Run `bench setup-chrome` on your servers, or set `chromium_path` in `common_site_config.json` to use an installed Chromium.
+- `create_custom_format(..., beta=False)` now throws. Create formats in the Print Format Editor instead.
