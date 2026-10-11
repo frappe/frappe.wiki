@@ -91,6 +91,7 @@ For developers:
 - `Report.build_standard_report_columns()` takes `(columns, aggregate_fields, group_by)`.
 - `frappe.ui.GroupBy` is rewritten. These properties are removed: `group_by_field`, `group_by_doctype`, `aggregate_function`, `aggregate_on`, `aggregate_on_field`, `aggregate_on_doctype` and the `<select>` elements. These methods are removed: `setup_group_by_area`, `toggle_aggregate_on_field`, `toggle_aggregate_on_field_display`, `get_group_by_field_label`. Use `get_settings()` and `apply_settings()`. `get_settings()` returns the new format.
 - `get_group_by_docfield()` needs the column fieldname.
+
 ### wkhtmltopdf is removed, every PDF is rendered with Chrome
 
 wkhtmltopdf is no longer used. Prints, email attachments, report PDFs and auto email reports all render with the bundled headless Chromium.
