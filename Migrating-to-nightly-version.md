@@ -91,3 +91,26 @@ For developers:
 - `Report.build_standard_report_columns()` takes `(columns, aggregate_fields, group_by)`.
 - `frappe.ui.GroupBy` is rewritten. These properties are removed: `group_by_field`, `group_by_doctype`, `aggregate_function`, `aggregate_on`, `aggregate_on_field`, `aggregate_on_doctype` and the `<select>` elements. These methods are removed: `setup_group_by_area`, `toggle_aggregate_on_field`, `toggle_aggregate_on_field_display`, `get_group_by_field_label`. Use `get_settings()` and `apply_settings()`. `get_settings()` returns the new format.
 - `get_group_by_docfield()` needs the column fieldname.
+### wkhtmltopdf is removed, every PDF is rendered with Chrome
+
+wkhtmltopdf is no longer used. Prints, email attachments, report PDFs and auto email reports all render with the bundled headless Chromium.
+
+What happens on `bench migrate`:
+
+- Print formats set to wkhtmltopdf, or with no PDF generator, are switched to `chrome`.
+- If an app changed the list of PDF generators for Print Format, `chrome` is added to that list. The app's own engines stay.
+- The **PDF Generator** field is removed from Print Settings.
+
+What you need to do:
+
+- Run `bench setup-chrome` once on each bench, so the first PDF does not wait for the Chromium download. On a server without internet access, set `chromium_path` in `common_site_config.json` to an installed Chromium or Chrome.
+- On Linux, install the libraries Chromium needs if they are missing: `libnss3 libnspr4 libatk1.0-0 libatk-bridge2.0-0 libcups2 libxkbcommon0 libxcomposite1 libxdamage1 libxfixes3 libxrandr2 libgbm1 libasound2 libpango-1.0-0 libcairo2`.
+- In your app, change `"pdf_generator": "wkhtmltopdf"` to `"chrome"` in print format JSON files.
+- Replace any `import pdfkit` or direct `wkhtmltopdf` call with `frappe.utils.pdf.get_pdf(html, options)`.
+- Remove `smart_shrinking` from `get_pdf()` calls. The argument no longer exists.
+- Stop calling `frappe.utils.pdf.is_wkhtmltopdf_valid`, `get_wkhtmltopdf_version`, `prepare_options`, `read_options_from_html`, `get_cookie_options`, `inline_private_images` and `cleanup`. They are removed.
+- Stop reading `pdf_generator` from Print Settings. A format without a generator uses Chrome.
+- In letter head scripts, replace wkhtmltopdf variables read from `document.location.search` with the classes Chrome fills in on every page: `page`, `topage`, `date`, `isodate` and `time`.
+- You can remove wkhtmltopdf from your server and CI images.
+
+Reference: [#44253](https://github.com/frappe/frappe/pull/44253)
