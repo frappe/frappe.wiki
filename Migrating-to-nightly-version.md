@@ -115,3 +115,36 @@ What you need to do:
 - You can remove wkhtmltopdf from your server and CI images.
 
 Reference: [#44253](https://github.com/frappe/frappe/pull/44253)
+
+### File controller split and opt-in File Storage v2
+
+The **File** controller is now split into three classes:
+
+- `file.py`: `File`, the shared base (fields, folders, permissions, naming).
+- `file_v1.py`: `FileV1`, the disk-based behaviour from before, moved without changes.
+- `file_v2.py`: `FileV2`, the new blob-based storage.
+
+Frappe picks `FileV1` or `FileV2` for each site with the `storage_v2` site config key. It is off by default, so a site keeps the v1 behaviour.
+
+**If you override File:** `override_doctype_class` and `doc_events` for **File** continue to work. Keep your override a subclass of `File`. Frappe puts `FileV1` or `FileV2` between your class and `File`. Disk methods such as `write_file`, `save_file_on_filesystem` and `delete_file_data_content` are now on `FileV1` only, so do not call them on a **File** that can be a `FileV2`.
+
+**If your app stores files somewhere else (for example S3 through `doc_events` or the `write_file` / `delete_file_data_content` hooks):** nothing changes while `storage_v2` is off. When a site turns it on:
+
+- A new **File** links to a **File Blob** in the new `blob` field. Its `file_url` is `/files/<blob>/<filename>` or `/private/files/<blob>/<filename>`.
+- The bytes are stored by a storage driver: `local` (default), `s3` or a driver from the `storage_drivers` hook. Do not assume that the bytes are on disk. Use `file_doc.get_content()` to read them. `get_full_path()` raises an error when the driver is not `local`.
+- Identical uploads share one **File Blob**. Do not delete or move the bytes of a **File** that has a `blob`. A daily job deletes a blob's bytes when no **File** links to it any more.
+- `FileV2` does not call the `write_file` and `delete_file_data_content` hooks.
+- `validate_file_url` accepts only `/files/` and `/private/files/` for a **File** with a `blob`. If your app changes `file_url` to another URL, the next save of that **File** fails.
+
+The easiest way to stay compatible is to skip a **File** that has a `blob`. `doc.get("blob")` returns `None` on older versions, so you do not need a version check:
+
+```python
+def after_insert(doc, method):
+	if doc.get("blob"):  # storage v2 handles these bytes
+		return
+	...
+```
+
+Storage v2 is alpha. Its APIs, URLs and tables can change, so do not build on them yet. See `frappe/storage/SPEC.md` for the design.
+
+Reference: [#42407](https://github.com/frappe/frappe/pull/42407)
