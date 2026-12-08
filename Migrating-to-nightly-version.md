@@ -148,3 +148,16 @@ def after_insert(doc, method):
 Storage v2 is alpha. Its APIs, URLs and tables can change, so do not build on them yet. See `frappe/storage/SPEC.md` for the design.
 
 Reference: [#42407](https://github.com/frappe/frappe/pull/42407)
+
+### New users get a random ID instead of their email
+
+A new **User** now gets a random ID (`name`), such as `4d4ucasb02`, instead of their email. Administrator, Guest and existing users keep their IDs, so your code has to work with both. A user ID is an identifier, never an address: when you need an address, read the user's email, and when you have an address, look the user up by it.
+
+- Use `get_email_address(user)` or `get_email_addresses(users)` for recipients, `get_mail_sender(user)` for the sender, and `get_user_by_email(email)` to find a user. All are in `frappe.utils`.
+- Code that inserts a User and then uses the email as its ID needs `user.name`.
+- Users can't be renamed from the UI. An email can't be another user's ID, and an ID can't be another user's email, so when an existing user changes their email, their old address stays their ID and no other user can take it.
+- Tests: new test users get random IDs too. Set `email_as_user_id_in_tests = True` in `hooks.py` until your tests don't assume ID = email.
+
+Full guide: [User IDs in Frappe v17](https://github.com/frappe/frappe/wiki/User-IDs-in-Frappe-v17)
+
+Reference: [#47933](https://github.com/frappe/frappe/pull/47933)
