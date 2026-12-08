@@ -75,6 +75,17 @@ return email                               ->  user = ....insert(); return user.
 - Frontend: don't show `session.user` / `user.name` as an email or put it in an email field. Return `email` from your API and use that, or `frappe.boot.user.email`.
 - In Comments, `comment_email` is the author's email, not their ID. To match a comment to a user, use `owner`.
 
+## Site customisations
+
+Print Formats, Email Templates, Notifications (messages and conditions), Client and Server Scripts and Webhooks are code too. Look for ones that treat a user ID as an address:
+
+```jinja
+{{ doc.owner }}                       ->  {{ frappe.db.get_value("User", doc.owner, "email") }}
+doc.owner == "jane@example.com"       ->  doc.owner == frappe.db.get_value("User", {"email": "jane@example.com"})
+```
+
+Once [#49147](https://github.com/frappe/frappe/pull/49147) is merged, templates and server scripts can use the helpers above under the same names, such as `frappe.utils.get_email_address(doc.owner)` and `frappe.utils.get_user_display_id(doc.owner)`. Client scripts can use `frappe.user_info(user).email`. Notification recipients chosen by a User field or the owner already go to the user's email.
+
 ## Security
 
 When the value in a `{"email": x}` filter comes from a request or webhook payload, make sure `x` is a `str`. A list like `["like", "%"]` becomes a filter operator and matches an arbitrary user. Type-hinted whitelisted arguments (`email: str`) are already validated, and `get_user_by_email` raises on non-strings. Untyped JSON, webhook bodies and client-supplied documents need an explicit `isinstance(x, str)` check.
