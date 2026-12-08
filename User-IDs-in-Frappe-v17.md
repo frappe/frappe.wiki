@@ -81,8 +81,10 @@ Print Formats, Email Templates, Notifications (messages and conditions), Client 
 
 ```jinja
 {{ doc.owner }}                       ->  {{ frappe.db.get_value("User", doc.owner, "email") }}
-doc.owner == "jane@example.com"       ->  doc.owner == frappe.db.get_value("User", {"email": "jane@example.com"})
+doc.owner == "jane@example.com"       ->  doc.owner == "<Jane's user ID>"
 ```
+
+Conditions (Notification, Assignment Rule, Workflow) can't read the database, so compare with the user's ID, shown on the User form. Server Scripts can look it up with `frappe.db.get_value("User", {"email": email})`.
 
 Once [#49147](https://github.com/frappe/frappe/pull/49147) is merged, templates and server scripts can use the helpers above under the same names, such as `frappe.utils.get_email_address(doc.owner)` and `frappe.utils.get_user_display_id(doc.owner)`. Client scripts can use `frappe.user_info(user).email`. Notification recipients chosen by a User field or the owner already go to the user's email.
 
