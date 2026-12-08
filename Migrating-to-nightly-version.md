@@ -8,7 +8,7 @@ A new **User** now gets a random ID (`name`), such as `4d4ucasb02`, instead of t
 
 - Use `get_email_address(user)` or `get_email_addresses(users)` for recipients, `get_mail_sender(user)` for the sender, and `get_user_by_email(email)` to find a user. All are in `frappe.utils`.
 - Code that inserts a User and then uses the email as its ID needs `user.name`.
-- Site customisations count too: Print Formats, Email Templates, Notifications (messages and conditions), Client and Server Scripts and Webhooks that treat a user ID as an address, such as `{{ doc.owner }}` in an email line or `doc.owner == "jane@example.com"`. Read the email with `frappe.db.get_value("User", doc.owner, "email")`, or `frappe.utils.get_email_address(doc.owner)` once [#49147](https://github.com/frappe/frappe/pull/49147) is merged.
+- Site customisations count too: Print Formats, Email Templates, Notifications (messages and conditions), Client and Server Scripts and Webhooks that treat a user ID as an address, such as `{{ doc.owner }}` in an email line or `doc.owner == "jane@example.com"`. Read the email with `frappe.utils.get_email_address(doc.owner)`.
 - Users can't be renamed from the UI. An email can't be another user's ID, and an ID can't be another user's email, so when an existing user changes their email, their old address stays their ID and no other user can take it.
 - Tests: new test users get random IDs too. Set `email_as_user_id_in_tests = True` in `hooks.py` until your tests don't assume ID = email.
 
