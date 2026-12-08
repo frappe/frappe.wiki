@@ -122,6 +122,18 @@ Test records match an existing User by email, so reruns reuse users with random 
 
 Code that runs outside test mode, such as `bench` CLI commands in a subprocess and e2e/UI seed helpers on dev servers, gets random IDs.
 
+### Fixing tests
+
+Frappe's own fixes show the patterns: [frappe#48056](https://github.com/frappe/frappe/pull/48056), [frappe#48306](https://github.com/frappe/frappe/pull/48306), [frappe#48331](https://github.com/frappe/frappe/pull/48331) (incl. Playwright). The common ones:
+
+- Find test users by email (`get_user_by_email`) or take the inserted user's `name`. Check and delete them by email, not by ID.
+- Pass IDs into User links: `allocated_to`, `assigned_by`, `owner`, `for_user`, shares, `Has Role.parent`, Dynamic Links. Assertions on `_seen`, `viewed_by` and the like compare against IDs too.
+- Helpers that create test users look the user up by email and return the ID.
+- `insert(ignore_if_duplicate=True)` returns an unsaved doc with a fresh random ID when the user already exists, so on a rerun look the user up first.
+- Don't rely on user IDs sorting after `Administrator`. Compare without order.
+- `frappe.set_user(email)` can stay as it is.
+- UI tests: resolve a test user's ID from its email (frappe's Playwright `Api.user_id(email)`) for User writes, Link values and user forms. A duplicate email returns 417, not the 409 that `ignore_duplicate` expects, so create users only when they're missing.
+
 ## Find candidates
 
 ```sh
