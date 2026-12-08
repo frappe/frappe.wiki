@@ -21,7 +21,7 @@ From v17, new users get a random ID (`name`), like `4d4ucasb02`, instead of thei
 
 Gotcha: `get_email_address(None)` and `get_email_address("")` return the **session user's** email. Guard empty values yourself.
 
-On v15, and v16 before 16.62, use:
+If your app also supports v15, or v16 before 16.62, which don't have these helpers, use:
 
 ```python
 user = frappe.db.get_value("User", {"email": email})          # get_user_by_email
