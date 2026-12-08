@@ -124,15 +124,29 @@ Code that runs outside test mode, such as `bench` CLI commands in a subprocess a
 
 ### Fixing tests
 
-Frappe's own fixes show the patterns: [frappe#48056](https://github.com/frappe/frappe/pull/48056), [frappe#48306](https://github.com/frappe/frappe/pull/48306), [frappe#48331](https://github.com/frappe/frappe/pull/48331) (incl. Playwright). The common ones:
+Examples: [frappe#48056](https://github.com/frappe/frappe/pull/48056), [frappe#48306](https://github.com/frappe/frappe/pull/48306), [frappe#48331](https://github.com/frappe/frappe/pull/48331) (incl. UI tests).
 
-- Find test users by email (`get_user_by_email`) or take the inserted user's `name`. Check and delete them by email, not by ID.
-- Pass IDs into User links: `allocated_to`, `assigned_by`, `owner`, `for_user`, shares, `Has Role.parent`, Dynamic Links. Assertions on `_seen`, `viewed_by` and the like compare against IDs too.
-- Helpers that create test users look the user up by email and return the ID.
-- `insert(ignore_if_duplicate=True)` returns an unsaved doc with a fresh random ID when the user already exists, so on a rerun look the user up first.
+```python
+# finding or deleting a test user
+frappe.db.exists("User", email)       ->  get_user_by_email(email)
+frappe.delete_doc("User", email)      ->  frappe.delete_doc("User", get_user_by_email(email))
+
+# linking to a test user
+{"allocated_to": email}               ->  {"allocated_to": user.name}
+
+# helpers that create test users
+return email                          ->  return user.name
+```
+
+- Pass IDs into every User link: `allocated_to`, `assigned_by`, `owner`, `for_user`, shares, `Has Role.parent`, Dynamic Links. Compare `_seen`, `viewed_by` and similar against IDs.
+- Inserting a user whose email already exists now clashes on the email, not the ID:
+  - `insert()` raises `UniqueValidationError` (HTTP 417), not `DuplicateEntryError` (409), so `except frappe.DuplicateEntryError` no longer catches it.
+  - `insert(ignore_if_duplicate=True)` swallows it and returns an unsaved doc with a random ID that doesn't exist.
+
+  Look the user up by email first, and insert only if it's missing.
 - Don't rely on user IDs sorting after `Administrator`. Compare without order.
 - `frappe.set_user(email)` can stay as it is.
-- UI tests: resolve a test user's ID from its email (frappe's Playwright `Api.user_id(email)`) for User writes, Link values and user forms. A duplicate email returns 417, not the 409 that `ignore_duplicate` expects, so create users only when they're missing.
+- UI tests: get the user's ID from its email for User writes, Link values and user forms (frappe's Playwright helper is `Api.user_id(email)`).
 
 ## Find candidates
 
