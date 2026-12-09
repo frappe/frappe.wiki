@@ -90,7 +90,7 @@ Templates and server scripts can use the helpers above under the same names, suc
 
 ## Data Import
 
-Link to User columns take user IDs, such as ToDo `allocated_to` or ERPNext Employee `user_id`. A file with emails in them works only for users created before v17, whose ID is their email. For newer users, Data Import lists those emails in the import's Value Mappings table. Pick each one's user under "Map To" (one row per distinct email), or put IDs in the file: export User with the ID and Email columns to get the IDs.
+Link to User columns take user IDs, such as ToDo `allocated_to` or ERPNext Employee `user_id`. A file with emails in them works only for users created before v17, whose ID is their email. For newer users, put IDs in the file: export User with the ID and Email columns, and look the IDs up by email in your spreadsheet. For a few users, you can instead pick each email's user under "Map To" in the import's Value Mappings table. It has one row per distinct email and no suggestions, and the import waits until every one is mapped.
 
 ## Security
 

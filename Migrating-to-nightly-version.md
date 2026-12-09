@@ -10,7 +10,7 @@ A new **User** now gets a random ID (`name`), such as `4d4ucasb02`, instead of t
 - Code that inserts a User and then uses the email as its ID needs `user.name`.
 - Site customisations count too: Print Formats, Email Templates, Notifications (messages and conditions), Client and Server Scripts and Webhooks that treat a user ID as an address, such as `{{ doc.owner }}` in an email line or `doc.owner == "jane@example.com"`. Read the email with `frappe.utils.get_email_address(doc.owner)`.
 - Users can't be renamed from the UI. An email can't be another user's ID, and an ID can't be another user's email, so when an existing user changes their email, their old address stays their ID and no other user can take it.
-- Data Import: Link to User columns take IDs. Emails in them work only for users created before v17; for newer users, pick each email's user under "Map To" in the import's Value Mappings, or put IDs in the file.
+- Data Import: Link to User columns take IDs. Emails in them work only for users created before v17. For newer users, put IDs in the file (export User with ID and Email, then look them up); for a few, you can also pick each email's user in the import's Value Mappings.
 - Tests: new test users get random IDs too. Set `email_as_user_id_in_tests = True` in `hooks.py` until your tests don't assume ID = email.
 
 Full guide: [User IDs in Frappe v17](https://github.com/frappe/frappe/wiki/User-IDs-in-Frappe-v17)
