@@ -88,6 +88,10 @@ Conditions (Notification, Assignment Rule, Workflow) can't read the database, so
 
 Templates and server scripts can use the helpers above under the same names, such as `frappe.utils.get_email_address(doc.owner)` and `frappe.utils.get_user_display_id(doc.owner)`. Client scripts can use `frappe.user_info(user).email`. Notification recipients chosen by a User field or the owner already go to the user's email.
 
+## Data Import
+
+Link to User columns take user IDs, such as ToDo `allocated_to` or ERPNext Employee `user_id`. A file with emails in them works only for users created before v17, whose ID is their email. For newer users, Data Import flags those emails as invalid values. Either map each one to its user in the import, or put IDs in the file: export User with the ID and Email columns to get the IDs.
+
 ## Security
 
 When the value in a `{"email": x}` filter comes from a request or webhook payload, make sure `x` is a `str`. A list like `["like", "%"]` becomes a filter operator and matches an arbitrary user. Type-hinted whitelisted arguments (`email: str`) are already validated, and `get_user_by_email` raises on non-strings. Untyped JSON, webhook bodies and client-supplied documents need an explicit `isinstance(x, str)` check.
