@@ -2,6 +2,26 @@ This page is intended to make it easier for users who maintain custom apps/forks
 
 ---
 
+### Permission changes can reach sites with custom permissions
+
+When an admin changes the permissions of a DocType, the site keeps its own copy of the rules in Custom DocPerm, and app updates do not change that copy. A standard permission rule now has a **Sync on Migrate** checkbox. When it is ticked, `bench migrate` applies the app's change to that rule on these sites too.
+
+- Migrate applies each change one time, and only the ticks that changed. The admin's other changes stay.
+- Migrate does not bring back a rule that the admin removed. It does not replace a rule that the admin added for the same role, level and "If user is the owner".
+- To remove a rule from these sites, keep the row and tick **Deleted** and **Sync on Migrate** on it. The row stays in the JSON file only. **Deleted** shows only when **Sync on Migrate** is ticked.
+- Rules without the checkbox behave the same as before.
+
+What to change in your app:
+
+- If your app uses a patch such as `execute:frappe.permissions.reset_perms("<DocType>")` to send a permission change, tick **Sync on Migrate** on the rule instead. `reset_perms` removes every change that the admin made.
+- Tick **Sync on Migrate** in the same release as the change. A tick in a later release does not reach sites that already have the change. Those sites need a patch.
+- In the DocType JSON, the checkboxes are the keys `sync_to_custom_permissions` and `deleted` on a row in `permissions`.
+
+Full guide: [How To Migrate Doctype Changes To Production](https://docs.frappe.io/framework/user/en/guides/deployment/how-to-migrate-doctype-changes-to-production)
+
+Reference: [#48747](https://github.com/frappe/frappe/pull/48747)
+
+
 ### New users get a random ID instead of their email
 
 A new **User** now gets a random ID (`name`), such as `4d4ucasb02`, instead of their email. Administrator, Guest and existing users keep their IDs, so your code has to work with both. A user ID is an identifier, never an address: when you need an address, read the user's email, and when you have an address, look the user up by it.
